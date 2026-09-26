@@ -8,10 +8,10 @@
 #include "audio_process.h"
 #include <stdint.h>
 
-void audio_pipeline_init(AudioPipeline *pipeline, float sample_rate) {
+void audio_pipeline_init(AudioPipeline *pipeline, float gain, float sample_rate) {
 	if (!pipeline) return;
-	pipeline->master_gain = 1.0f;
-	tremolo_init(&pipeline->tremolo, 0.8f, 7.0f, sample_rate);
+	pipeline->master_gain = gain;
+	tremolo_init(&pipeline->tremolo, 0.5f, 5.0f, sample_rate);
 }
 
 /* Float-native processing for direct Python streaming & testing */
@@ -36,6 +36,7 @@ void audio_pipeline_process_12bit(AudioPipeline *pipeline, const uint16_t *in_bu
     for (uint32_t i = 0; i < length; i++) {
         /* Convert 12-bit unsigned ADC (0-4095) to float [-1.0, +1.0] */
         float float_in = ((float)in_buf[i] - 2048.0f) / 2048.0f;
+//        Delete after testing
         float float_out = 0.0f;
 
         audio_pipeline_process_float(pipeline, &float_in, &float_out, 1);
@@ -43,4 +44,16 @@ void audio_pipeline_process_12bit(AudioPipeline *pipeline, const uint16_t *in_bu
         /* Convert float back to 12-bit DAC (0-4095) */
         out_buf[i] = (uint16_t)((float_out * 2048.0f) + 2048.0f);
     }
+}
+
+uint16_t audio_pipeline_pk_to_pk(const uint16_t *in_buf, uint32_t length) {
+	uint16_t min_sample = 4095;
+	uint16_t max_sample = 0;
+
+	for (uint32_t i = 0; i < length; i++) {
+		if (in_buf[i] < min_sample) min_sample = in_buf[i];
+		if (in_buf[i] > max_sample) max_sample = in_buf[i];
+	}
+
+	return max_sample - min_sample;
 }

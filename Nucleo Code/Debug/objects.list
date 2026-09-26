@@ -1,5 +1,6 @@
 "./Src/adc_dac.o"
 "./Src/audio_process.o"
+"./Src/command.o"
 "./Src/dma.o"
 "./Src/fpu.o"
 "./Src/gpio.o"
