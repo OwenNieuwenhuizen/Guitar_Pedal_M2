@@ -9,10 +9,12 @@
 #define AUDIO_PROCESS_H_
 
 #include "tremolo.h"
+#include "biquad_lpf.h"
 #include "adc_dac.h"
 
 typedef struct {
 	float master_gain;
+	BiquadLPF lpf;
 	Tremolo tremolo;
 } AudioPipeline;
 

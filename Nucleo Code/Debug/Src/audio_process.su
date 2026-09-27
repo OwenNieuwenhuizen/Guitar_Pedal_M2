@@ -1,4 +1,4 @@
 ../Src/audio_process.c:11:6:audio_pipeline_init	24	static
-../Src/audio_process.c:18:6:audio_pipeline_process_float	32	static
-../Src/audio_process.c:35:6:audio_pipeline_process_12bit	40	static
-../Src/audio_process.c:49:10:audio_pipeline_pk_to_pk	24	static
+../Src/audio_process.c:19:6:audio_pipeline_process_float	32	static
+../Src/audio_process.c:37:6:audio_pipeline_process_12bit	40	static
+../Src/audio_process.c:51:10:audio_pipeline_pk_to_pk	24	static

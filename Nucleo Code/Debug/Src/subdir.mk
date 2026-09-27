@@ -7,6 +7,7 @@
 C_SRCS += \
 ../Src/adc_dac.c \
 ../Src/audio_process.c \
+../Src/biquad_lpf.c \
 ../Src/command.c \
 ../Src/dma.c \
 ../Src/fpu.c \
@@ -22,6 +23,7 @@ C_SRCS += \
 OBJS += \
 ./Src/adc_dac.o \
 ./Src/audio_process.o \
+./Src/biquad_lpf.o \
 ./Src/command.o \
 ./Src/dma.o \
 ./Src/fpu.o \
@@ -37,6 +39,7 @@ OBJS += \
 C_DEPS += \
 ./Src/adc_dac.d \
 ./Src/audio_process.d \
+./Src/biquad_lpf.d \
 ./Src/command.d \
 ./Src/dma.d \
 ./Src/fpu.d \
@@ -57,7 +60,7 @@ Src/%.o Src/%.su Src/%.cyclo: ../Src/%.c Src/subdir.mk
 clean: clean-Src
 
 clean-Src:
-	-$(RM) ./Src/adc_dac.cyclo ./Src/adc_dac.d ./Src/adc_dac.o ./Src/adc_dac.su ./Src/audio_process.cyclo ./Src/audio_process.d ./Src/audio_process.o ./Src/audio_process.su ./Src/command.cyclo ./Src/command.d ./Src/command.o ./Src/command.su ./Src/dma.cyclo ./Src/dma.d ./Src/dma.o ./Src/dma.su ./Src/fpu.cyclo ./Src/fpu.d ./Src/fpu.o ./Src/fpu.su ./Src/gpio.cyclo ./Src/gpio.d ./Src/gpio.o ./Src/gpio.su ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su ./Src/systick.cyclo ./Src/systick.d ./Src/systick.o ./Src/systick.su ./Src/tim.cyclo ./Src/tim.d ./Src/tim.o ./Src/tim.su ./Src/tremolo.cyclo ./Src/tremolo.d ./Src/tremolo.o ./Src/tremolo.su ./Src/usart.cyclo ./Src/usart.d ./Src/usart.o ./Src/usart.su
+	-$(RM) ./Src/adc_dac.cyclo ./Src/adc_dac.d ./Src/adc_dac.o ./Src/adc_dac.su ./Src/audio_process.cyclo ./Src/audio_process.d ./Src/audio_process.o ./Src/audio_process.su ./Src/biquad_lpf.cyclo ./Src/biquad_lpf.d ./Src/biquad_lpf.o ./Src/biquad_lpf.su ./Src/command.cyclo ./Src/command.d ./Src/command.o ./Src/command.su ./Src/dma.cyclo ./Src/dma.d ./Src/dma.o ./Src/dma.su ./Src/fpu.cyclo ./Src/fpu.d ./Src/fpu.o ./Src/fpu.su ./Src/gpio.cyclo ./Src/gpio.d ./Src/gpio.o ./Src/gpio.su ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su ./Src/systick.cyclo ./Src/systick.d ./Src/systick.o ./Src/systick.su ./Src/tim.cyclo ./Src/tim.d ./Src/tim.o ./Src/tim.su ./Src/tremolo.cyclo ./Src/tremolo.d ./Src/tremolo.o ./Src/tremolo.su ./Src/usart.cyclo ./Src/usart.d ./Src/usart.o ./Src/usart.su
 
 .PHONY: clean-Src
 
