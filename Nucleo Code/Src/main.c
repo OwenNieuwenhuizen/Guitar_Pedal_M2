@@ -74,8 +74,8 @@ int main(void)
     /* 1. Read DR to clear EOC, and clear OVR / STRT in SR */
 	ADC->ADC1.DR;
 	ADC->ADC1.SR = 0; /* Clear OVR, EOC, STRT */
-    audio_pipeline_init(&g_pipeline, 0.5f, SAMPLE_RATE_HZ);
-    tremolo_init(&g_pipeline.tremolo, 0.8f, 0.7f, SAMPLE_RATE_HZ);
+    audio_pipeline_init(&g_pipeline, 1.0f, SAMPLE_RATE_HZ);
+    tremolo_init(&g_pipeline.tremolo, 0.6f, 6.0f, SAMPLE_RATE_HZ);
     uint8_t count = 0;
     while(1) {
     	if (adc_frame_ready && dac_frame_ready) {

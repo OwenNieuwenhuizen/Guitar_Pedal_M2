@@ -11,8 +11,8 @@
 void audio_pipeline_init(AudioPipeline *pipeline, float gain, float sample_rate) {
 	if (!pipeline) return;
 	pipeline->master_gain = gain;
-	tremolo_init(&pipeline->tremolo, 0.5f, 5.0f, sample_rate);
-	biquad_lpf_init(&pipeline->lpf, 5000.0f, sample_rate);
+	tremolo_init(&pipeline->tremolo, 0.6f, 7.0f, sample_rate);
+	biquad_lpf_init(&pipeline->lpf, 12000.0f, sample_rate);
 }
 
 /* Float-native processing for direct Python streaming & testing */

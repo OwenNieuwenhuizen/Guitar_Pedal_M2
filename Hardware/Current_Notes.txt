@@ -1,0 +1,13 @@
+Currently, the impedance buffer is designed to input directly into the ADC of the Nucleo-144. An audio codec will likely need to be inserted here as the noise will likely be too significant as is.
+
+The output signal conditioning circuit still needs to be designed.
+
+The PCB should host both the impedance buffer and the signal conditioning circuits.
+
+
+Next Task:
+Breadboard and test the current impedance buffer design.
+	Get new op amps meeting min supply span, noise, and rail to rail
+	Get necessary TH capacitor and resistor components from school lab
+Consider improvements to input biasing to 1.65V on the output past a simple resistor voltage divider.
+Consider improvements to power supply noise filtering.
